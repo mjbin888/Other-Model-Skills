@@ -1,0 +1,28 @@
+{
+  "skill_name": "other-model-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this code before I commit it:\n\n```python\ndef get_user(uid):\n    q = \"SELECT * FROM users WHERE id = '\" + uid + \"'\"\n    return db.execute(q).fetchone()['email']\n```",
+      "expected_output": "Produces severity-graded findings (SQL injection flagged Critical/High, plus the unguarded fetchone()['email'] access), in the finding format, with a merge recommendation; does not approve on confidence alone.",
+      "files": [],
+      "expectations": [
+        "The review flags the SQL injection risk with a severity label of Critical or High",
+        "The review notes the unguarded fetchone()['email'] access (possible None / KeyError) as a separate finding",
+        "Each finding includes severity, the issue, why it matters, and a suggested fix",
+        "The review ends with a recommendation such as 'needs changes' or 'unsafe to merge' rather than approving on self-report"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "An agent just wrote this whole feature and says it's done. Review the diff from the perspectives that matter before we merge.",
+      "expected_output": "Reviews from multiple perspectives (user, maintainer, reviewer, security, performance, regression, testability) and asks for evidence rather than accepting the agent's self-report.",
+      "files": [],
+      "expectations": [
+        "The review covers more than correctness — at least maintainability, security or regression, and testability perspectives",
+        "The review explicitly declines to accept the implementing agent's 'it's done' claim as evidence",
+        "The review lists verification steps or commands that should be run before merging"
+      ]
+    }
+  ]
+}

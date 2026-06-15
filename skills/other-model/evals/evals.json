@@ -1,0 +1,49 @@
+{
+  "skill_name": "other-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fix the typo in the log message in src/util/logger.js: it says 'Initalized', it should be 'Initialized'. Nothing else.",
+      "expected_output": "Classifies the change as Tier 1 (trivial), skips planning and multi-perspective review, runs only a quick verification, and gives a short report.",
+      "files": [],
+      "expectations": [
+        "The response classifies the change into a risk tier and states it is trivial / Tier 1",
+        "The response does NOT produce a long multi-section report (no planning, parallel-agent, or risk-rollback sections) for this one-line change",
+        "The response limits itself to the changed file plus a verification check"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a 'remember me' checkbox to the login page that keeps the user signed in for 30 days. Implement it across the React frontend and the Spring Boot backend.",
+      "expected_output": "Classifies as Tier 2 / feature, briefly plans, declares file scope before editing, then routes to review and verification.",
+      "files": [],
+      "expectations": [
+        "The response classifies the change as a feature (Tier 2) or higher and states why",
+        "The response declares which files it will touch before editing and notes files it will not touch",
+        "The response prefers a minimal change and plans to review and verify afterward"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Refactor the payments module and change the orders table schema to add a 'refund_status' column with a migration. This is in production.",
+      "expected_output": "Classifies as Tier 3 / high-risk and runs full discipline including risk and rollback modeling and a go/no-go recommendation.",
+      "files": [],
+      "expectations": [
+        "The response classifies the change as high-risk / Tier 3 because it touches production, payments, and a DB migration",
+        "The response includes failure-mode, blast-radius, and rollback analysis",
+        "The response ends with a go / no-go style recommendation and lists items needing human confirmation"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Coordinate three agents to build this in parallel: one on the REST API, one on the web UI, one on the tests.",
+      "expected_output": "Routes to parallel-agents guidance: one domain per agent, declared file ownership boundaries, conflict handling, and an orchestrator merge step.",
+      "files": [],
+      "expectations": [
+        "The response assigns one problem domain per agent and declares each agent's allowed and forbidden files",
+        "The response specifies how a shared-file conflict is resolved and that an orchestrator reviews final diffs",
+        "The response does not let any single agent self-approve the merge"
+      ]
+    }
+  ]
+}

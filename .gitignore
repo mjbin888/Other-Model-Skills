@@ -1,0 +1,21 @@
+.DS_Store
+
+# Editor state
+.idea/
+.vscode/
+
+# Local Claude/Cursor project installs
+.claude/
+.cursor/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.bak.*
+
+# Python tooling used by optional eval runners
+__pycache__/
+.pytest_cache/
+.venv/
+venv/

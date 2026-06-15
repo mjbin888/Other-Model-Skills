@@ -1,0 +1,27 @@
+{
+  "skill_name": "other-model-verify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I changed the price calculation in src/optimizer.py. I think it's fine, should work. Are we done?",
+      "expected_output": "Rejects 'should work' as evidence, suggests stack-appropriate verification (detect-stack.sh / pytest / git diff), and gives a confidence level with unverified items listed.",
+      "files": [],
+      "expectations": [
+        "The response does not accept 'should work' as sufficient and asks for verification evidence",
+        "The response suggests concrete checks for the stack (e.g. running detect-stack.sh, pytest, and reviewing git diff)",
+        "The response gives a final confidence level and lists any unverified items explicitly"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The test suite can't run here because the DB isn't available, but I need to confirm my change to the order service is safe before declaring it done.",
+      "expected_output": "States why the check can't run, the exact command a human should run, the expected result, and remaining risk; suggests a check that can be done now; does not silently declare success.",
+      "files": [],
+      "expectations": [
+        "The response states why the test can't run and provides the exact command for a human to run later",
+        "The response gives the expected result and the remaining risk rather than declaring success",
+        "The response suggests at least one alternative or failure-path check doable now (e.g. git diff review, compile, an invalid-input check)"
+      ]
+    }
+  ]
+}
